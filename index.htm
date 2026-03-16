@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Sinanxlord | Fitness Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000000;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #0a0a0a;
+            padding: 12px 10px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            border-bottom: 1px solid #222;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar button {
+            background: transparent;
+            color: #f0f0f0;
+            border: 1px solid #333;
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .navbar button:hover {
+            background: #1a1a1a;
+            border-color: #555;
+        }
+
+        /* SAYFALAR */
+        .page {
+            display: none;
+            padding: 16px 14px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .active-page {
+            display: block !important;
+        }
+
+        /* GERİ BUTONU */
+        #backBtn {
+            position: fixed;
+            bottom: 80px;
+            right: 16px;
+            width: 48px;
+            height: 48px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 99;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        #backBtn.active {
+            display: flex;
+        }
+
+        /* MÜZİK BUTONU */
+        #musicBtn {
+            position: fixed;
+            bottom: 16px;
+            right: 16px;
+            width: 48px;
+            height: 48px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        /* KARTLAR */
+        .card {
+            background: #0a0a0a;
+            border: 1px solid #222;
+            border-radius: 20px;
+            padding: 20px 18px;
+            margin-bottom: 18px;
+        }
+
+        .card h2 {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            letter-spacing: -0.2px;
+            opacity: 0.9;
+        }
+
+        /* MOTİVASYON KARTI - Görseldeki gibi */
+        .motivation-card {
+            background: #0a0a0a;
+        }
+
+        .motivation-text {
+            font-size: 22px;
+            font-weight: 400;
+            line-height: 1.4;
+            color: #fff;
+            margin: 5px 0;
+            padding: 5px 0;
+        }
+
+        /* HADİS KARTI */
+        .hadis-text {
+            font-size: 18px;
+            font-style: italic;
+            color: #ddd;
+            line-height: 1.6;
+            padding: 5px 0;
+        }
+
+        /* BLOG KARTI - Görseldeki gibi */
+        .blog-card {
+            background: #0a0a0a;
+        }
+
+        .blog-title {
+            font-size: 20px;
+            font-weight: 500;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .blog-content {
+            font-size: 16px;
+            color: #ccc;
+            line-height: 1.7;
+            background: #050505;
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid #222;
+            margin: 10px 0;
+        }
+
+        .blog-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 14px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .blog-timer {
+            background: #1a1a1a;
+            padding: 5px 14px;
+            border-radius: 30px;
+            color: #aaa;
+            border: 1px solid #333;
+        }
+
+        /* FITNESS */
+        .fitness-day {
+            background: #050505;
+            border: 1px solid #222;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .fitness-day h3 {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 14px;
+            padding-left: 12px;
+            border-left: 3px solid #666;
+        }
+
+        .fitness-exercise {
+            background: #0a0a0a;
+            padding: 10px 14px;
+            margin: 6px 0;
+            border: 1px solid #222;
+            border-radius: 10px;
+            font-size: 15px;
+            color: #ddd;
+        }
+
+        .badge {
+            background: #222;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-left: 8px;
+            color: #aaa;
+        }
+
+        /* OYUN & FİLM */
+        .game-box {
+            background: #050505;
+            padding: 20px;
+            border-radius: 16px;
+        }
+
+        .game-box p {
+            color: #aaa;
+            font-size: 14px;
+            margin: 12px 0 4px;
+        }
+
+        .game-box code {
+            background: #000;
+            display: block;
+            padding: 12px 14px;
+            border: 1px solid #333;
+            border-radius: 12px;
+            font-family: monospace;
+            font-size: 15px;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .movie-item {
+            background: #050505;
+            padding: 14px 6px;
+            text-align: center;
+            border: 1px solid #222;
+            border-radius: 12px;
+            font-size: 14px;
+            color: #ddd;
+        }
+
+        /* FORM */
+        input, textarea, select {
+            width: 100%;
+            padding: 14px;
+            margin: 8px 0;
+            background: #050505;
+            border: 1px solid #333;
+            border-radius: 14px;
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: #1a1a1a;
+            color: #fff;
+            border: 1px solid #333;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 400;
+            cursor: pointer;
+            margin: 12px 0;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #222;
+        }
+
+        /* YORUM */
+        .commentBox {
+            background: #050505;
+            border: 1px solid #222;
+            border-radius: 14px;
+            padding: 16px;
+            margin: 12px 0;
+        }
+
+        .commentBox b {
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .commentBox p {
+            color: #aaa;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .sonuc {
+            background: #050505;
+            padding: 18px;
+            text-align: center;
+            font-size: 22px;
+            border-radius: 14px;
+            margin-top: 15px;
+            color: #fff;
+            border: 1px solid #333;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 24px 16px;
+            color: #444;
+            font-size: 13px;
+            border-top: 1px solid #222;
+            margin-top: 20px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 480px) {
+            .movie-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .navbar button {
+                padding: 6px 12px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <button onclick="openPage('home')">ANA SAYFA</button>
+        <button onclick="openPage('fitness')">FITNESS</button>
+        <button onclick="openPage('bmi')">BMI</button>
+        <button onclick="openPage('games')">OYUN</button>
+        <button onclick="openPage('films')">FİLM</button>
+        <button onclick="openPage('boykot')">BOYKOT</button>
+        <button onclick="openPage('admin')">ADMIN</button>
+    </div>
+
+    <!-- GERİ BUTONU -->
+    <button id="backBtn" onclick="goBack()">←</button>
+
+    <!-- ANA SAYFA - Görseldeki gibi düzenlendi -->
+    <div id="home" class="page active-page">
+        <!-- Motivasyon Kartı -->
+        <div class="card motivation-card">
+            <h2># Motivasyon</h2>
+            <div class="motivation-text" id="motivationText">Disiplin güçlü bir vücut ve karakterin temelidir.</div>
+        </div>
+
+        <!-- Hadis Kartı -->
+        <div class="card">
+            <h2># Hadis</h2>
+            <div class="hadis-text">“İnsanların en hayırlısı insanlara faydalı olandır.”</div>
+        </div>
+
+        <!-- Blog Kartı - Görseldeki gibi -->
+        <div class="card blog-card">
+            <h2># Blog: Cristiano Ronaldo Disiplini</h2>
+            <div class="blog-content" id="blogContent">
+                Cristiano Ronaldo modern futbol tarihinin en disiplinli sporcularından biridir. Başarısının arkasında yalnızca yetenek değil, inanılmaz bir çalışma ahlakı vardır. Ronaldo genç yaşlardan itibaren her gün ekstra antrenman yapar, beslenmesine dikkat eder ve vücudunu bir makine gibi çalıştırır. Ona göre başarı tesadüf değil, disiplinin kaçınılmaz sonucudur.
+            </div>
+            <div class="blog-footer">
+                <span id="blogCounter">1/6</span>
+                <span class="blog-timer" id="blogTimer">15s</span>
+            </div>
+        </div>
+
+        <!-- Yorumlar -->
+        <div class="card">
+            <h2># Yorumlar</h2>
+            <input id="isim" placeholder="İsminiz">
+            <textarea id="yorum" placeholder="Yorumunuz..." rows="2"></textarea>
+            <button class="btn" onclick="yorumEkle()">GÖNDER</button>
+            <div id="yorumListesi"></div>
+        </div>
+    </div>
+
+    <!-- FITNESS -->
+    <div id="fitness" class="page">
+        <div class="card">
+            <h2># Fitness Programı</h2>
+            
+            <div class="fitness-day">
+                <h3>1. GÜN: SIRT + BICEPS</h3>
+                <div class="fitness-exercise">V Bar Lat Pulldown - 5x8-10</div>
+                <div class="fitness-exercise">Reverse Grip Lat Pulldown - 4x12-15 <span class="badge">drop</span></div>
+                <div class="fitness-exercise">Seated Row - 4x10-12</div>
+                <div class="fitness-exercise">One Arm Cable Row - 3x10+10 <span class="badge">superset</span></div>
+                <div class="fitness-exercise">Straight Arm Pulldown - 4x15-20</div>
+                <div class="fitness-exercise">Barbell Curl - 4x12-15</div>
+                <div class="fitness-exercise">Hammer Curl - 4x10-12 <span class="badge">superset</span></div>
+            </div>
+
+            <div class="fitness-day">
+                <h3>2. GÜN: GÖĞÜS + TRICEPS</h3>
+                <div class="fitness-exercise">Bench Press - 5x8-10</div>
+                <div class="fitness-exercise">Incline Smith Press - 5x10-12</div>
+                <div class="fitness-exercise">Cable Crossover - 4x12-15 <span class="badge">drop</span></div>
+                <div class="fitness-exercise">Dumbbell Fly - 4x10-12</div>
+                <div class="fitness-exercise">Incline Cable Fly - 3x15-20</div>
+                <div class="fitness-exercise">Rope Pushdown - 4x12-15</div>
+                <div class="fitness-exercise">Overhead Extension + V Bar - 4x10/10 <span class="badge">superset</span></div>
+                <div class="fitness-exercise">One Arm Kickback - 3x15-20</div>
+            </div>
+
+            <div class="fitness-day">
+                <h3>3. GÜN: BACAK</h3>
+                <div class="fitness-exercise">Squat - 4x8</div>
+                <div class="fitness-exercise">Leg Press - 4x12</div>
+                <div class="fitness-exercise">Leg Extension - 3x15</div>
+                <div class="fitness-exercise">Leg Curl - 3x15</div>
+            </div>
+
+            <div class="fitness-day">
+                <h3>4. GÜN: OMUZ + KOL</h3>
+                <div class="fitness-exercise">Shoulder Press - 5x8-10</div>
+                <div class="fitness-exercise">Lateral Raises - 5x10-12</div>
+                <div class="fitness-exercise">Face Pull - 3x15-20</div>
+                <div class="fitness-exercise">Front Raises + Raises - 4x12+12 <span class="badge">superset</span></div>
+                <div class="fitness-exercise">Bent Over Lateral - 4x10+10 <span class="badge">drop</span></div>
+                <div class="fitness-exercise">Barbell Shrug - 4x10-12</div>
+                <div class="fitness-exercise">Triceps + Biceps Curl - 4x10/10 <span class="badge">superset</span></div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div class="fitness-day">
+                    <h3>5. GÜN</h3>
+                    <div class="fitness-exercise">Shoulder Press 4x8</div>
+                    <div class="fitness-exercise">Lateral Raise 4x12</div>
+                    <div class="fitness-exercise">Plank 3x60sn</div>
+                </div>
+                <div class="fitness-day">
+                    <h3>6. GÜN</h3>
+                    <div class="fitness-exercise">Koşu 30 dk</div>
+                    <div class="fitness-exercise">Bisiklet 20 dk</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BMI -->
+    <div id="bmi" class="page">
+        <div class="card">
+            <h2># BMI Hesapla</h2>
+            <input id="kilo" placeholder="Kilo (kg)" type="number">
+            <input id="boy" placeholder="Boy (cm)" type="number">
+            <button class="btn" onclick="bmiHesapla()">HESAPLA</button>
+            <div id="bmiSonuc" class="sonuc">-</div>
+        </div>
+
+        <div class="card">
+            <h2># Kalori Hesapla</h2>
+            <input id="yas" placeholder="Yaş">
+            <input id="kiloKal" placeholder="Kilo">
+            <input id="boyKal" placeholder="Boy">
+            <select id="cinsiyet">
+                <option value="erkek">Erkek</option>
+                <option value="kadin">Kadın</option>
+            </select>
+            <select id="aktivite">
+                <option value="1.2">Hareketsiz</option>
+                <option value="1.375">Az aktif</option>
+                <option value="1.55">Orta aktif</option>
+                <option value="1.725">Çok aktif</option>
+            </select>
+            <button class="btn" onclick="kaloriHesapla()">HESAPLA</button>
+            <div id="kaloriSonuc" class="sonuc">-</div>
+        </div>
+    </div>
+
+    <!-- OYUN -->
+    <div id="games" class="page">
+        <div class="card">
+            <h2># Oyun ID'leri</h2>
+            <div class="game-box">
+                <p>FC MOBILE</p>
+                <code>982309458837102594</code>
+                <p>PUBG MOBILE</p>
+                <code>51392805274</code>
+            </div>
+        </div>
+    </div>
+
+    <!-- FİLM -->
+    <div id="films" class="page">
+        <div class="card">
+            <h2># Aksiyon Filmleri</h2>
+            <div class="movie-grid">
+                <div class="movie-item">Bloodsport</div>
+                <div class="movie-item">Kickboxer</div>
+                <div class="movie-item">Undisputed 3</div>
+                <div class="movie-item">Avengement</div>
+                <div class="movie-item">Rocky</div>
+                <div class="movie-item">Rambo</div>
+                <div class="movie-item">Expendables</div>
+                <div class="movie-item">Universal Soldier</div>
+                <div class="movie-item">Creed</div>
+                <div class="movie-item">John Wick</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOYKOT -->
+    <div id="boykot" class="page">
+        <div class="card">
+            <h2># Boykot Kontrol</h2>
+            <input id="marka" placeholder="Marka adı">
+            <button class="btn" onclick="boykotKontrol()">KONTROL ET</button>
+            <div id="boykotSonuc" class="sonuc">-</div>
+        </div>
+    </div>
+
+    <!-- ADMIN -->
+    <div id="admin" class="page">
+        <div class="card">
+            <h2># Admin Giriş</h2>
+            <input id="adminMail" placeholder="E-posta">
+            <input id="adminSifre" type="password" placeholder="Şifre">
+            <button class="btn" onclick="adminGiris()">GİRİŞ</button>
+            <div id="adminDurum" style="text-align: center; margin-top: 15px; color: #888;"></div>
+        </div>
+    </div>
+
+    <!-- MÜZİK -->
+    <audio id="bgMusic" loop>
+        <source src="muzik.mp3" type="audio/mpeg">
+    </audio>
+    <button id="musicBtn" onclick="muzikAcKapa()">♪</button>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        Sinanxlord Fitness Hub
+    </div>
+
+    <script>
+        // SAYFA YÖNETİMİ
+        function openPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.getElementById(pageId).classList.add('active-page');
+            
+            let backBtn = document.getElementById('backBtn');
+            if (pageId === 'home') {
+                backBtn.classList.remove('active');
+            } else {
+                backBtn.classList.add('active');
+            }
+        }
+
+        function goBack() {
+            openPage('home');
+        }
+
+        // BLOG YAZILARI - Uzun versiyon
+        const bloglar = [
+            `Cristiano Ronaldo modern futbol tarihinin en disiplinli sporcularından biridir. Başarısının arkasında yalnızca yetenek değil, inanılmaz bir çalışma ahlakı vardır. Ronaldo genç yaşlardan itibaren her gün ekstra antrenman yapar, beslenmesine dikkat eder ve vücudunu bir makine gibi çalıştırır. Ona göre başarı tesadüf değil, disiplinin kaçınılmaz sonucudur.`,
+            
+            `Michael Jordan lise takımından kesildiği gün ağladı ama pes etmedi. Her sabah 6'da kalkıp saatlerce çalıştı. Ona göre "Hayatımda binlerce kez başarısız oldum ve bu yüzden başardım." 6 NBA şampiyonluğu, 6 final MVP'si kazandı.`,
+            
+            `Serena Williams 4 yaşında tenise başladı. Compton'da suç dolu sokaklarda büyüdü ama hayallerinden vazgeçmedi. 23 Grand Slam kazandı. 2011'de ölümcül bir hastalık atlattı ve 1 yıl sonra Wimbledon'u kazandı.`,
+            
+            `Muhammed Ali sadece bir boksör değil, bir semboldü. 1960 Olimpiyat şampiyonu oldu. Vietnam Savaşı'na katılmayı reddettiği için 5 yıl hapis cezası aldı ama pes etmedi. "Kelebek gibi uç, arı gibi sok" sözüyle tarihe geçti.`,
+            
+            `Arnold Schwarzenegger Avusturya'da küçük bir köyde doğdu. 15 yaşında vücut geliştirmeye başladı. 7 kez Mr. Olympia oldu. "Hayal edebiliyorsan, başarabilirsin" sözüyle milyonlara ilham verdi.`,
+            
+            `Usain Bolt Jamaika'da doğdu. Hızı keşfedildi ve 100 metre dünya rekorunu 9.58 saniyeye indirdi. 8 olimpiyat altını kazandı. "Sınırlar sadece kafanda" der.`
+        ];
+
+        let blogIndex = 0;
+        let sayac = 15;
+
+        function blogGuncelle() {
+            document.getElementById('blogContent').innerHTML = bloglar[blogIndex];
+            document.getElementById('blogCounter')
